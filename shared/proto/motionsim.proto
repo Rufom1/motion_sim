@@ -1,0 +1,52 @@
+syntax = "proto3";
+package motionsim;
+
+// Canonical MotionState: game-agnostic telemetry
+message MotionState {
+  uint64 monotonic_ns = 1; // monotonic timestamp in ns
+  uint64 wallclock_ns = 2; // wallclock timestamp in ns
+
+  // Orientation (rad)
+  double roll = 10;
+  double pitch = 11;
+  double yaw = 12;
+
+  // Angular rates (rad/s)
+  double p = 20;
+  double q = 21;
+  double r = 22;
+
+  // Linear accel (m/s^2)
+  double ax = 30;
+  double ay = 31;
+  double az = 32;
+
+  // Optional flags
+  bool boost = 100;
+  bool on_ground = 101;
+}
+
+// Pose6D: translations in meters and rotations in radians
+message Pose6D {
+  double x = 1;
+  double y = 2;
+  double z = 3;
+  double roll = 4;
+  double pitch = 5;
+  double yaw = 6;
+}
+
+// ActuatorTargets for 6 legs
+message ActuatorTargets {
+  uint64 seq = 1;
+  uint64 monotonic_ns = 2;
+  repeated double leg_length_m = 10; // 6 entries expected
+}
+
+// Status telemetry from RTMaster to MotionHub
+message StatusTelemetry {
+  uint64 monotonic_ns = 1;
+  uint32 state = 2; // state machine enum
+  repeated double actual_leg_length_m = 10; // 6 entries
+  repeated bool drive_fault = 20; // per-leg
+}

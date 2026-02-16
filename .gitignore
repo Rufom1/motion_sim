@@ -1,0 +1,52 @@
+# Python virtualenvs
+.venv/
+venv/
+env/
+__pycache__/
+
+# Distribution
+Dist/
+
+# Build directories
+build/
+**/build/
+motionhub/build/
+rtmaster/build/
+sim/build/
+
+# Protobuf generated files (headers / sources)
+*.pb.h
+*.pb.cc
+*.pb.cpp
+shared/proto/*.pb.*
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Object files and binaries
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.dll
+*.exe
+*.out
+
+# IDE/editor
+.vscode/
+*.swp
+*.swo
+*.sublime-*
+*.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+

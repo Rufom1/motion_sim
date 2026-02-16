@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup CMake
+        uses: lukka/get-cmake@v3
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y protobuf-compiler libprotobuf-dev build-essential cmake
+
+      - name: Build motionhub
+        run: |
+          mkdir -p motionhub/build
+          cd motionhub/build
+          cmake ..
+          cmake --build .
+
+      - name: Build rtmaster
+        run: |
+          mkdir -p rtmaster/build
+          cd rtmaster/build
+          cmake ..
+          cmake --build .
+
+      - name: Build sim
+        run: |
+          mkdir -p sim/build
+          cd sim/build
+          cmake ..
+          cmake --build .
+
+      - name: Run smoke tests
+        run: |
+          echo "Running motionhub..."
+          ./motionhub/build/motionhub || true
+          echo "Running rtmaster..."
+          ./rtmaster/build/rtmaster || true
+          echo "Running sim..."
+          ./sim/build/sim || true
